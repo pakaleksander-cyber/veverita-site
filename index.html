@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veverita Tech Private Limited — Debt Recovery & Collections</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================
+       CSS VARIABLES — edit colors here
+    ============================================ */
+    :root {
+      --navy:     #0b1628;
+      --navy-mid: #132040;
+      --navy-lt:  #1c2f55;
+      --gold:     #c9a84c;
+      --gold-lt:  #e2c47a;
+      --white:    #f5f3ef;
+      --gray:     #8a93a6;
+      --light:    #dde2ed;
+      --font-display: 'Cormorant Garamond', serif;
+      --font-body:    'DM Sans', sans-serif;
+    }
+
+    /* ============================================
+       RESET & BASE
+    ============================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--navy);
+      color: var(--white);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    /* Disable italic globally */
+    em, i { font-style: normal; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    /* ============================================
+       NAVIGATION
+    ============================================ */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.4rem 3rem;
+      background: rgba(11, 22, 40, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201, 168, 76, 0.15);
+      transition: padding 0.3s;
+    }
+    /* <!-- LOGO TEXT --> */
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--white);
+      font-style: normal;
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      align-items: center;
+      flex-wrap: nowrap;
+    }
+    .nav-links a {
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--light);
+      transition: color 0.2s;
+      white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      background: var(--gold);
+      color: var(--navy) !important;
+      padding: 0.55rem 1.4rem;
+      border-radius: 2px;
+      font-weight: 500 !important;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--gold-lt) !important; color: var(--navy) !important; }
+
+    /* Mobile menu toggle */
+    .nav-toggle { display: none; cursor: pointer; flex-direction: column; gap: 5px; }
+    .nav-toggle span { display: block; width: 24px; height: 2px; background: var(--white); transition: 0.3s; }
+
+    /* ============================================
+       HERO
+    ============================================ */
+    #home {
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      position: relative;
+      padding: 0 4rem;
+      overflow: hidden;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 680px;
+      animation: fadeUp 0.9s ease both;
+      padding-top: 120px;
+      padding-bottom: 10rem;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 80% 50%, rgba(28, 47, 85, 0.7) 0%, transparent 70%),
+        linear-gradient(135deg, #0b1628 0%, #132040 60%, #0d1f3c 100%);
+    }
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-accent {
+      position: absolute;
+      right: 6%;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 420px;
+      height: 420px;
+      border: 1px solid rgba(201,168,76,0.12);
+      border-radius: 50%;
+    }
+    .hero-accent::before {
+      content: '';
+      position: absolute;
+      inset: 30px;
+      border: 1px solid rgba(201,168,76,0.08);
+      border-radius: 50%;
+    }
+    .hero-accent::after {
+      content: '';
+      position: absolute;
+      inset: 60px;
+      border: 1px solid rgba(201,168,76,0.05);
+      border-radius: 50%;
+    }
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid rgba(201,168,76,0.4);
+      padding: 0.35rem 1rem;
+      margin-bottom: 2rem;
+      border-radius: 2px;
+    }
+    /* <!-- HERO HEADLINE --> */
+    .hero-headline {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 5vw, 4.2rem);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin-bottom: 1.6rem;
+      color: var(--white);
+      font-style: normal;
+    }
+    .hero-headline em {
+      font-style: normal;
+      color: var(--gold);
+    }
+    /* <!-- HERO SUBTEXT --> */
+    .hero-sub {
+      font-size: 1.05rem;
+      font-weight: 300;
+      color: var(--light);
+      max-width: 520px;
+      margin-bottom: 2.8rem;
+      line-height: 1.7;
+    }
+    .hero-actions { display: flex; gap: 1.2rem; align-items: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--navy);
+      padding: 0.85rem 2.2rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      transition: background 0.2s, transform 0.2s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--gold-lt); transform: translateY(-1px); }
+    .btn-outline {
+      border: 1px solid rgba(245,243,239,0.3);
+      color: var(--white);
+      padding: 0.85rem 2.2rem;
+      font-size: 0.85rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      transition: border-color 0.2s, color 0.2s;
+      display: inline-block;
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* Hero stats */
+    .hero-stats {
+      position: absolute;
+      bottom: 3rem;
+      left: 4rem;
+      right: 4rem;
+      z-index: 2;
+      display: flex;
+      gap: 3rem;
+      border-top: 1px solid rgba(201,168,76,0.15);
+      padding-top: 2rem;
+      animation: fadeUp 1.1s 0.2s ease both;
+    }
+    .stat-item {}
+    /* <!-- STAT NUMBERS — edit below --> */
+    .stat-number {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+    .stat-label {
+      font-size: 0.78rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gray);
+    }
+
+    /* ============================================
+       SECTIONS COMMON
+    ============================================ */
+    section { padding: 7rem 4rem; }
+    .section-tag {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--white);
+      margin-bottom: 1.4rem;
+      font-style: normal;
+    }
+    .section-desc {
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--light);
+      max-width: 560px;
+      line-height: 1.75;
+    }
+    .divider {
+      width: 48px;
+      height: 2px;
+      background: var(--gold);
+      margin: 1.4rem 0;
+    }
+
+    /* ============================================
+       ABOUT
+    ============================================ */
+    #about { background: var(--navy-mid); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    /* <!-- ABOUT TEXT — edit below --> */
+    .about-body {
+      font-size: 0.97rem;
+      color: var(--light);
+      line-height: 1.8;
+      margin-bottom: 1.4rem;
+      font-weight: 300;
+    }
+    .about-right { display: flex; flex-direction: column; gap: 1.5rem; }
+    .about-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(201,168,76,0.1);
+      border-left: 3px solid var(--gold);
+      padding: 1.6rem 1.8rem;
+      border-radius: 2px;
+    }
+    .about-card h4 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+    .about-card p { font-size: 0.88rem; color: var(--gray); font-weight: 300; line-height: 1.6; }
+
+    /* ============================================
+       SERVICES
+    ============================================ */
+    #services { background: var(--navy); }
+    .services-header {
+      max-width: 1200px;
+      margin: 0 auto 4rem;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+      max-width: 1200px;
+      margin: 0 auto;
+      background: rgba(201,168,76,0.08);
+    }
+    /* <!-- SERVICES — edit titles and descriptions below --> */
+    .service-card {
+      background: var(--navy);
+      padding: 2.8rem 2.4rem;
+      transition: background 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 2px;
+      background: var(--gold);
+      transition: width 0.4s ease;
+    }
+    .service-card:hover { background: var(--navy-mid); }
+    .service-card:hover::after { width: 100%; }
+    .service-num {
+      font-family: var(--font-display);
+      font-size: 3rem;
+      font-weight: 700;
+      color: rgba(201,168,76,0.12);
+      line-height: 1;
+      margin-bottom: 1.2rem;
+    }
+    .service-title {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 0.8rem;
+    }
+    .service-desc {
+      font-size: 0.88rem;
+      color: var(--gray);
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    /* ============================================
+       COMPLIANCE
+    ============================================ */
+    #compliance { background: var(--navy-mid); }
+    .compliance-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 6rem;
+      align-items: start;
+    }
+    .compliance-list { list-style: none; display: flex; flex-direction: column; gap: 1.2rem; margin-top: 1rem; }
+    .compliance-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      font-size: 0.92rem;
+      color: var(--light);
+      font-weight: 300;
+      line-height: 1.6;
+    }
+    .compliance-list li::before {
+      content: '—';
+      color: var(--gold);
+      font-weight: 600;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+    /* <!-- COMPLIANCE HIGHLIGHT BOX --> */
+    .compliance-box {
+      background: linear-gradient(135deg, rgba(201,168,76,0.08), rgba(201,168,76,0.03));
+      border: 1px solid rgba(201,168,76,0.2);
+      padding: 3rem;
+      border-radius: 2px;
+    }
+    .compliance-box h3 {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+    }
+    .compliance-box p {
+      font-size: 0.92rem;
+      color: var(--light);
+      font-weight: 300;
+      line-height: 1.8;
+      margin-bottom: 1.2rem;
+    }
+
+    /* ============================================
+       CLIENTS / PARTNERS
+    ============================================ */
+    #clients { background: var(--navy); }
+    .clients-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .clients-header { margin-bottom: 4rem; }
+    .client-types {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: rgba(201,168,76,0.08);
+      margin-bottom: 5rem;
+    }
+    /* <!-- CLIENT TYPES — edit below --> */
+    .client-type {
+      background: var(--navy);
+      padding: 2.4rem 2rem;
+      text-align: center;
+      transition: background 0.3s;
+    }
+    .client-type:hover { background: var(--navy-mid); }
+    .client-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 56px;
+      height: 56px;
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 2px;
+      margin: 0 auto 1.2rem;
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .client-type:hover .client-icon {
+      background: rgba(201,168,76,0.08);
+      border-color: var(--gold);
+    }
+    .client-icon svg {
+      width: 26px;
+      height: 26px;
+      stroke: var(--gold);
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .client-type h4 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+    .client-type p { font-size: 0.82rem; color: var(--gray); font-weight: 300; }
+
+    /* Onboarding steps */
+    .onboarding-title {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 2.5rem;
+    }
+    .steps { display: flex; gap: 0; }
+    .step {
+      flex: 1;
+      padding: 2rem 1.8rem;
+      border-top: 2px solid rgba(201,168,76,0.15);
+      position: relative;
+    }
+    .step:first-child { border-top-color: var(--gold); }
+    .step-num {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: rgba(201,168,76,0.2);
+      line-height: 1;
+      margin-bottom: 0.8rem;
+    }
+    .step h4 {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.03em;
+    }
+    .step p { font-size: 0.82rem; color: var(--gray); font-weight: 300; line-height: 1.6; }
+
+    /* ============================================
+       CONTACT
+    ============================================ */
+    #contact { background: var(--navy-mid); }
+    .contact-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 6rem;
+      align-items: start;
+    }
+    /* <!-- CONTACT INFO — edit address, email, phone below --> */
+    .contact-info { display: flex; flex-direction: column; gap: 2rem; margin-top: 1rem; }
+    .contact-item h4 {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+    .contact-item p { font-size: 0.92rem; color: var(--light); font-weight: 300; line-height: 1.6; }
+
+    /* Form */
+    .contact-form { display: flex; flex-direction: column; gap: 1.2rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+    .form-group label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gray);
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 2px;
+      padding: 0.85rem 1rem;
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 300;
+      transition: border-color 0.2s;
+      outline: none;
+      -webkit-appearance: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--gold); }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-group select option { background: var(--navy-mid); }
+    .form-submit {
+      background: var(--gold);
+      color: var(--navy);
+      border: none;
+      padding: 0.95rem 2.5rem;
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+      align-self: flex-start;
+    }
+    .form-submit:hover { background: var(--gold-lt); transform: translateY(-1px); }
+
+    /* ============================================
+       FOOTER
+    ============================================ */
+    footer {
+      background: #070f1c;
+      padding: 3rem 4rem;
+      border-top: 1px solid rgba(201,168,76,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+    .footer-logo span { color: var(--gold); }
+    /* <!-- FOOTER TEXT — edit year and company name --> */
+    .footer-copy { font-size: 0.8rem; color: var(--gray); font-weight: 300; }
+    .footer-links { display: flex; gap: 2rem; }
+    .footer-links a { font-size: 0.8rem; color: var(--gray); transition: color 0.2s; }
+    .footer-links a:hover { color: var(--gold); }
+
+    /* ============================================
+       ANIMATIONS
+    ============================================ */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* ============================================
+       RESPONSIVE
+    ============================================ */
+    @media (max-width: 1024px) {
+      nav { padding: 1.2rem 2rem; }
+      section { padding: 5rem 2rem; }
+      #home { padding: 0 2rem; }
+      .hero-stats { left: 2rem; right: 2rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .client-types { grid-template-columns: 1fr 1fr; }
+      .compliance-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .steps { flex-wrap: wrap; }
+      .step { min-width: 200px; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: var(--navy); padding: 1.5rem 2rem; gap: 1.2rem; border-bottom: 1px solid rgba(201,168,76,0.15); }
+      .nav-links.open { display: flex; }
+      .nav-toggle { display: flex; }
+      .hero-stats { flex-wrap: wrap; gap: 1.5rem; }
+      .hero-accent { display: none; }
+      .services-grid { grid-template-columns: 1fr; }
+      .client-types { grid-template-columns: 1fr 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      footer { flex-direction: column; text-align: center; }
+      .footer-links { flex-wrap: wrap; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================
+       NAVIGATION
+  ============================================ -->
+  <nav id="navbar">
+    <!-- LOGO -->
+    <div class="nav-logo">Veverita Tech<span>.</span></div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#compliance">Compliance</a></li>
+      <li><a href="#clients">Clients</a></li>
+      <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+    </ul>
+    <div class="nav-toggle" id="navToggle">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- ============================================
+       HERO SECTION
+  ============================================ -->
+  <section id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-accent"></div>
+
+    <div class="hero-content">
+      <!-- TAG LINE -->
+      <div class="hero-tag">Debt Recovery · India</div>
+
+      <!-- MAIN HEADLINE — edit here -->
+      <h1 class="hero-headline">
+        Disciplined Recovery.<br />
+        <em>Measurable Results.</em>
+      </h1>
+
+      <!-- SUBTEXT — edit here -->
+      <p class="hero-sub">
+        Veverita Tech Private Limited is a specialised debt recovery and collections firm operating across India. We help banks, NBFCs, and fintech lenders recover outstanding portfolios with precision, compliance, and efficiency.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Partner With Us</a>
+        <a href="#services" class="btn-outline">Our Services</a>
+      </div>
+    </div>
+
+    <!-- STATS BAR — edit numbers and labels -->
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-number">15+</div><!-- edit number -->
+        <div class="stat-label">States Covered</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">98%</div><!-- edit number -->
+        <div class="stat-label">Client Retention</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">₹500Cr+</div><!-- edit number -->
+        <div class="stat-label">Portfolio Managed</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================
+       ABOUT SECTION
+  ============================================ -->
+  <section id="about">
+    <div class="about-grid fade-in">
+      <div class="about-left">
+        <div class="section-tag">About Us</div>
+        <h2 class="section-title">India-Focused.<br />Process-Driven.</h2>
+        <div class="divider"></div>
+
+        <!-- ABOUT TEXT — edit paragraphs below -->
+        <p class="about-body">
+          Veverita Tech Private Limited is a registered debt recovery and collections company headquartered in Gurgaon, Haryana, India. We work with regulated financial institutions to design and execute recovery strategies that are ethical, legally compliant, and results-oriented.
+        </p>
+        <p class="about-body">
+          Our team brings together expertise in collections operations, legal recovery, and data-driven portfolio management. We operate within the framework set by the Reserve Bank of India and adhere to all applicable guidelines governing fair debt recovery practices.
+        </p>
+
+        <a href="#contact" class="btn-primary" style="margin-top:1rem;">Get In Touch</a>
+      </div>
+
+      <div class="about-right">
+        <!-- ABOUT CARDS — edit titles and text -->
+        <div class="about-card fade-in">
+          <h4>Our Mission</h4>
+          <p>To deliver best-in-class recovery outcomes for our clients while maintaining the highest standards of ethical conduct and regulatory compliance.</p>
+        </div>
+        <div class="about-card fade-in">
+          <h4>Our Approach</h4>
+          <p>We combine technology-driven workflows with experienced field teams to maximise recovery rates across secured and unsecured portfolios.</p>
+        </div>
+        <div class="about-card fade-in">
+          <h4>Registered in India</h4>
+          <p>Incorporated under the Companies Act, 2013. Fully compliant with RBI guidelines on Fair Practices Code for collection agents.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       SERVICES SECTION
+  ============================================ -->
+  <section id="services">
+    <div class="services-header fade-in">
+      <div class="section-tag">What We Do</div>
+      <h2 class="section-title">Our Services</h2>
+      <div class="divider"></div>
+      <p class="section-desc">End-to-end collections solutions designed for the Indian market, from early-stage soft collections to complex legal recovery.</p>
+    </div>
+
+    <div class="services-grid fade-in">
+
+      <!-- SERVICE 1 — edit title and description -->
+      <div class="service-card">
+        <div class="service-num">01</div>
+        <div class="service-title">Soft Collections</div>
+        <p class="service-desc">Structured outreach via call centre, SMS, email, and digital channels. Designed for early-bucket and pre-NPA accounts to maximise voluntary repayment.</p>
+      </div>
+
+      <!-- SERVICE 2 -->
+      <div class="service-card">
+        <div class="service-num">02</div>
+        <div class="service-title">Field Collections</div>
+        <p class="service-desc">Trained on-ground agents for door-step recovery across residential and commercial borrowers. Fully documented, compliant, and traceable.</p>
+      </div>
+
+      <!-- SERVICE 3 -->
+      <div class="service-card">
+        <div class="service-num">03</div>
+        <div class="service-title">Legal Recovery</div>
+        <p class="service-desc">End-to-end management of legal proceedings including DRT filings, SARFAESI enforcement, and arbitration support for secured and unsecured portfolios.</p>
+      </div>
+
+      <!-- SERVICE 4 -->
+      <div class="service-card">
+        <div class="service-num">04</div>
+        <div class="service-title">Portfolio Purchase</div>
+        <p class="service-desc">Acquisition of NPA portfolios from banks and NBFCs. We assess, price, and manage distressed assets with speed and transparency.</p>
+      </div>
+
+      <!-- SERVICE 5 -->
+      <div class="service-card">
+        <div class="service-num">05</div>
+        <div class="service-title">Collections Consulting</div>
+        <p class="service-desc">Advisory services to help financial institutions design, structure, and optimise their in-house collections operations, from process architecture to team training.</p>
+      </div>
+
+      <!-- SERVICE 6 -->
+      <div class="service-card">
+        <div class="service-num">06</div>
+        <div class="service-title">Collections Audit</div>
+        <p class="service-desc">Independent review and assessment of existing collections processes. We identify gaps, compliance risks, and efficiency opportunities with actionable recommendations.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================
+       COMPLIANCE SECTION
+  ============================================ -->
+  <section id="compliance">
+    <div class="compliance-inner fade-in">
+      <div>
+        <div class="section-tag">Compliance & Legal</div>
+        <h2 class="section-title">Built on Regulatory Trust</h2>
+        <div class="divider"></div>
+        <p class="section-desc" style="margin-bottom:2rem;">We operate within a strict regulatory framework, protecting the interests of our clients, their borrowers, and the broader financial system.</p>
+
+        <!-- COMPLIANCE LIST — edit items -->
+        <ul class="compliance-list">
+          <li>Adherence to RBI Fair Practices Code for Recovery Agents</li>
+          <li>All field agents trained and certified per RBI guidelines</li>
+          <li>Strict prohibition on harassment or intimidation practices</li>
+          <li>Documented grievance redressal mechanism for borrowers</li>
+          <li>Data privacy and confidentiality protocols for client portfolios</li>
+          <li>Regular internal compliance audits and reporting</li>
+        </ul>
+      </div>
+
+      <!-- COMPLIANCE BOX — edit title and text -->
+      <div class="compliance-box">
+        <h3>Our Commitment to Fair Practice</h3>
+        <p>
+          Veverita Tech Private Limited believes that ethical collections is not just a regulatory requirement. It is a competitive advantage. Institutions that recover debt fairly protect their brand, reduce legal exposure, and build long-term borrower relationships.
+        </p>
+        <p>
+          Every engagement we undertake is governed by a documented Code of Conduct. Our agents operate within defined communication windows, use approved scripts, and are prohibited from any form of coercive behaviour.
+        </p>
+        <p>
+          We provide our clients with full audit trails, call recordings, and field visit logs, giving complete transparency into every recovery action taken on their behalf.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       CLIENTS / PARTNERS SECTION
+  ============================================ -->
+  <section id="clients">
+    <div class="clients-inner">
+      <div class="clients-header fade-in">
+        <div class="section-tag">Partners & Clients</div>
+        <h2 class="section-title">Who We Work With</h2>
+        <div class="divider"></div>
+        <p class="section-desc">We partner with regulated financial institutions across the lending spectrum, from large scheduled banks to digital-first fintech lenders.</p>
+      </div>
+
+      <!-- CLIENT TYPES — edit icons, titles, descriptions -->
+      <div class="client-types fade-in">
+        <div class="client-type">
+          <div class="client-icon">
+            <svg viewBox="0 0 24 24"><path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 14v3M12 14v3M16 14v3"/></svg>
+          </div>
+          <h4>Scheduled Banks</h4>
+          <p>Public and private sector banks seeking outsourced recovery support</p>
+        </div>
+        <div class="client-type">
+          <div class="client-icon">
+            <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          </div>
+          <h4>NBFCs</h4>
+          <p>Non-banking financial companies with retail and SME loan portfolios</p>
+        </div>
+        <div class="client-type">
+          <div class="client-icon">
+            <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01M9 7h6M9 11h6"/></svg>
+          </div>
+          <h4>Fintech Lenders</h4>
+          <p>Digital lending platforms seeking scalable, compliant collection infrastructure</p>
+        </div>
+        <div class="client-type">
+          <div class="client-icon">
+            <svg viewBox="0 0 24 24"><path d="M17 11H7a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2zM12 3C9.8 3 8 4.8 8 7v4h8V7c0-2.2-1.8-4-4-4z"/><circle cx="12" cy="16" r="1" fill="var(--gold)"/></svg>
+          </div>
+          <h4>MFIs</h4>
+          <p>Microfinance institutions managing high-volume, low-ticket portfolios</p>
+        </div>
+      </div>
+
+      <!-- ONBOARDING STEPS — edit steps below -->
+      <div class="fade-in">
+        <div class="onboarding-title">How Onboarding Works</div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">01</div>
+            <h4>Initial Consultation</h4>
+            <p>We assess your portfolio type, geography, ticket size, and recovery targets.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">02</div>
+            <h4>Agreement & NDA</h4>
+            <p>Execution of service agreement with full data confidentiality provisions.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">03</div>
+            <h4>Portfolio Handover</h4>
+            <p>Secure transfer of account data via encrypted channels. Integration with your systems.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">04</div>
+            <h4>Recovery & Reporting</h4>
+            <p>Collections commence. Weekly MIS reports with full transparency on activity and outcomes.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       CONTACT SECTION
+  ============================================ -->
+  <section id="contact">
+    <div class="contact-inner">
+      <div>
+        <div class="section-tag">Get In Touch</div>
+        <h2 class="section-title">Partner With Veverita</h2>
+        <div class="divider"></div>
+        <p class="section-desc" style="margin-bottom:2.5rem;">Ready to discuss your portfolio recovery requirements? Contact our business development team.</p>
+
+        <!-- CONTACT DETAILS -->
+        <div class="contact-info">
+          <div class="contact-item">
+            <h4>Registered Office</h4>
+            <p>AltF JMD Empire Square, MR1 3F<br />MG Road, Sikanderpur Ghosi, DLF QE<br />Gurgaon 122002, Haryana, India</p>
+          </div>
+          <div class="contact-item">
+            <h4>Business Enquiries</h4>
+            <p>partnerships@veverita.in</p><!-- EDIT EMAIL -->
+          </div>
+          <div class="contact-item">
+            <h4>Phone</h4>
+            <p>+91 98765 00000</p><!-- EDIT PHONE -->
+          </div>
+          <div class="contact-item">
+            <h4>CIN</h4>
+            <p>U62013HR2025PTC135541</p>
+          </div>
+          <div class="contact-item">
+            <h4>PAN</h4>
+            <p>AALCV3579M</p>
+          </div>
+        </div>
+
+        <!-- MAP BLOCK -->
+        <a href="https://www.openstreetmap.org/?mlat=28.4790&mlon=77.0900#map=16/28.4790/77.0900"
+           target="_blank"
+           style="display:block; margin-top:2.5rem; text-decoration:none;">
+          <div style="
+            border: 1px solid rgba(201,168,76,0.2);
+            border-radius: 2px;
+            padding: 2rem 2rem;
+            background: rgba(255,255,255,0.03);
+            display: flex;
+            align-items: center;
+            gap: 1.4rem;
+            transition: background 0.2s;
+          " onmouseover="this.style.background='rgba(201,168,76,0.06)'" onmouseout="this.style.background='rgba(255,255,255,0.03)'">
+            <div style="flex-shrink:0;">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+                <circle cx="12" cy="9" r="2.5"/>
+              </svg>
+            </div>
+            <div>
+              <div style="font-size:0.78rem; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; color:#c9a84c; margin-bottom:0.3rem;">Location</div>
+              <div style="font-size:0.92rem; color:#dde2ed; font-weight:300; line-height:1.5;">AltF JMD Empire Square, MG Road<br>Sikanderpur, Gurgaon 122002, Haryana</div>
+              <div style="font-size:0.75rem; color:#8a93a6; margin-top:0.5rem; letter-spacing:0.05em;">Open in Maps →</div>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- CONTACT FORM -->
+      <div>
+        <form class="contact-form fade-in" onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Your Name</label>
+              <input type="text" placeholder="Full name" required />
+            </div>
+            <div class="form-group">
+              <label>Company</label>
+              <input type="text" placeholder="Organisation name" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" placeholder="Work email" required />
+            </div>
+            <div class="form-group">
+              <label>Phone</label>
+              <input type="tel" placeholder="+91" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Organisation Type</label>
+            <select>
+              <option value="">Select type</option>
+              <option>Scheduled Bank</option>
+              <option>NBFC</option>
+              <option>Fintech Lender</option>
+              <option>Microfinance Institution</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea placeholder="Describe your portfolio and recovery requirements..."></textarea>
+          </div>
+          <button type="submit" class="form-submit">Send Enquiry</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       FOOTER — edit year and links
+  ============================================ -->
+  <footer>
+    <div class="footer-logo">Veverita Tech<span>.</span></div>
+    <p class="footer-copy">© 2025 Veverita Tech Private Limited. CIN: U62013HR2025PTC135541. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#compliance">Compliance</a>
+    </div>
+  </footer>
+
+  <!-- ============================================
+       JAVASCRIPT
+  ============================================ -->
+  <script>
+    // Mobile nav toggle
+    document.getElementById('navToggle').addEventListener('click', function() {
+      document.getElementById('navLinks').classList.toggle('open');
+    });
+
+    // Close nav on link click (mobile)
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('navLinks').classList.remove('open');
+      });
+    });
+
+    // Scroll-triggered fade-in
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Navbar shrink on scroll
+    window.addEventListener('scroll', () => {
+      const nav = document.getElementById('navbar');
+      if (window.scrollY > 60) {
+        nav.style.padding = '0.9rem 3rem';
+      } else {
+        nav.style.padding = '1.4rem 3rem';
+      }
+    });
+
+    // Form submit handler
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('.form-submit');
+      btn.textContent = 'Sent ✓';
+      btn.style.background = '#4a7c59';
+      btn.style.color = '#fff';
+      setTimeout(() => {
+        btn.textContent = 'Send Enquiry';
+        btn.style.background = '';
+        btn.style.color = '';
+        e.target.reset();
+      }, 3000);
+    }
+  </script>
+
+</body>
+</html>
